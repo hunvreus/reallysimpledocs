@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.5.0 — 2026-12-14
+
+### Added
+
+- Advertise Markdown alternates and the site directory in each documentation page's HTML head. Include page descriptions in `llms.txt`.
+- Set `markdownFrontmatter: true` to include public page metadata in individual Markdown exports.
+- Use the generated route map and `serveMarkdown` from `reallysimpledocs/markdown` to serve Markdown at HTML URLs on request.
+
 ## 1.4.3 — 2026-11-23
 
 ### Fixed

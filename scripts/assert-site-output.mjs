@@ -39,6 +39,12 @@ assertIncludes(
 assertIncludes("dist/pages/index.html", '<meta property="og:type" content="article">');
 assertIncludes("dist/index.html", '<meta property="og:type" content="website">');
 assertIncludes("dist/pages/index.html", '<link rel="canonical" href="https://reallysimpledocs.com/pages/">');
+assertIncludes("dist/index.html", '<link rel="alternate" type="text/markdown" href="https://reallysimpledocs.com/index.md">');
+assertIncludes("dist/components/index.html", '<link rel="alternate" type="text/markdown" href="https://reallysimpledocs.com/components/index.md">');
+assertIncludes("dist/pages/index.html", '<link rel="describedby" type="text/plain" href="https://reallysimpledocs.com/llms.txt">');
+assertIncludes("dist/pages.md", '---\ntitle: "Pages"\ndescription: "Learn how ReallySimpleDocs turns Markdown and MDX files into documentation pages."\nurl: "https://reallysimpledocs.com/pages/"\n---\n\n# Pages');
+assertIncludes(".astro/reallysimpledocs/markdown-routes.json", '"/components/":"/components/index.md"');
+assertIncludes("dist/robots.txt", "https://reallysimpledocs.com/llms.txt");
 assertIncludes("dist/pages/index.html", '"@type":"BreadcrumbList"');
 assertIncludes("dist/pages/index.html", '"@type":"TechArticle"');
 

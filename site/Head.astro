@@ -9,7 +9,10 @@ import htmxUrl from "htmx.org/dist/htmx.min.js?url";
       return `${url.pathname.replace(/\/$/, "")}${url.search}`;
     };
 
-    const syncSidebar = () => {
+    const syncPage = () => {
+      const alternate = document.head.querySelector('link[type="text/markdown"]');
+      const path = document.querySelector("#content [data-md-url]")?.dataset.mdUrl;
+      if (alternate && path) alternate.href = new URL(path, alternate.href).href;
       for (const link of document.querySelectorAll("#sidebar a[href]")) {
         const isCurrent = key(link.href) === key(window.location.href);
         if (isCurrent) {
@@ -21,12 +24,13 @@ import htmxUrl from "htmx.org/dist/htmx.min.js?url";
       }
     };
 
-    document.addEventListener("DOMContentLoaded", syncSidebar);
+    document.addEventListener("DOMContentLoaded", syncPage);
     document.addEventListener("htmx:afterSettle", () => {
       window.basecoat?.initAll?.();
-      syncSidebar();
+      syncPage();
     });
-    window.addEventListener("popstate", syncSidebar);
+    document.addEventListener("htmx:historyRestore", syncPage);
+    window.addEventListener("popstate", syncPage);
   })();
 </script>
 
