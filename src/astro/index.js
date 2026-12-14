@@ -6,6 +6,8 @@ import { unified } from "@astrojs/markdown-remark";
 import tailwindcss from "@tailwindcss/vite";
 import { rehypeDocContent } from "./rehype-doc-content.js";
 import { remarkDocComponents } from "./mdx-components.js";
+import { flattenMenuSlugs, getManifest } from "../runtime/lib/docs.js";
+import { markdownPath, routePath } from "../runtime/lib/paths.js";
 
 const basecoatStyles = new Set(["vega", "nova", "maia", "lyra", "mira", "luma", "sera", "rhea"]);
 
@@ -85,6 +87,7 @@ export default function reallySimpleDocs(options = {}) {
     bodyAttrs: options.bodyAttrs || {},
     components: options.components || {},
     routeBase: options.routeBase ?? "/docs",
+    markdownFrontmatter: normalizeBoolean(options.markdownFrontmatter, false),
     assetsBase: options.assetsBase || "/assets",
     shiki: normalizeShikiConfig(options.shiki),
   };
@@ -134,6 +137,14 @@ export default function reallySimpleDocs(options = {}) {
             ].join("\n")
           : "/* ReallySimpleDocs CSS disabled by config. */\n";
         fs.writeFileSync(generatedStyles, styleSource);
+        if (fs.existsSync(path.join(docsDir, "docs.json"))) {
+          const slugs = flattenMenuSlugs(getManifest(virtualConfig).menu || []);
+          const routes = slugs.map((slug) => [
+            routePath(virtualConfig.routeBase, slug),
+            markdownPath(virtualConfig.routeBase, slug),
+          ]);
+          fs.writeFileSync(path.join(generatedDir, "markdown-routes.json"), JSON.stringify(Object.fromEntries(routes)));
+        }
         if (normalizedOptions.css) {
           injectScript("page-ssr", 'import "virtual:reallysimpledocs/styles.css";');
         }

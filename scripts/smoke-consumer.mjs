@@ -367,6 +367,13 @@ assertFile(path.join(appDir, "dist", "docs", "interactive.md"));
 assertFile(path.join(appDir, "dist", "docs", "deep", "nested.md"));
 assertFile(path.join(appDir, "dist", "llms.txt"));
 assertFile(path.join(appDir, "dist", "llms-full.txt"));
+assertIncludes(path.join(appDir, ".astro", "reallysimpledocs", "markdown-routes.json"), '"/docs/":"/docs/index.md"');
+assertIncludes(path.join(appDir, "dist", "docs", "index.html"), '<link rel="alternate" type="text/markdown" href="https://example.com/docs/index.md">');
+assertIncludes(path.join(appDir, "dist", "docs", "interactive", "index.html"), 'type="text/markdown" href="https://example.com/docs/interactive.md"');
+assertIncludes(path.join(appDir, "dist", "llms.txt"), "[Guide](https://example.com/docs/guide.md): Use <account> safely.");
+if (!fs.readFileSync(path.join(appDir, "dist", "docs", "guide.md"), "utf8").startsWith("# Guide")) {
+  throw new Error("Frontmatter must be opt-in.");
+}
 
 const cssFiles = fs
   .readdirSync(path.join(appDir, "dist", "_astro"))

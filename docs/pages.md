@@ -103,6 +103,40 @@ Each page is also available as Markdown at the same route with `.md` appended. W
 
 Markdown exports strip MDX imports and convert common ReallySimpleDocs components into portable Markdown for agents and readers.
 
+## Discover Markdown pages
+
+Each documentation page links to its Markdown alternate and the site directory in the HTML head. The directory at `/llms.txt` lists Markdown URLs and page descriptions. Use `/llms-full.txt` for a single document containing the manual.
+
+Set `markdownFrontmatter: true` in `reallySimpleDocs({ ... })` to include a title, description when supplied, and canonical HTML URL in each Markdown file. By default the file starts with the page heading.
+
+You can point readers to these files in your own `public/robots.txt`. These comments leave your crawler rules intact.
+
+```txt
+# Markdown directory: https://example.com/llms.txt
+# Full documentation: https://example.com/llms-full.txt
+```
+
+## Serve Markdown on request
+
+Static files work on any host. To also handle `Accept: text/markdown` at HTML URLs, route page requests through a server or Worker. The build writes a map of page paths to Markdown files in `.astro/reallysimpledocs/markdown-routes.json`. Bundle the map with your handler after running `astro build`.
+
+For example, in a Cloudflare Worker at the project root, bind the static assets directory to `ASSETS` and enable `run_worker_first` for the documentation paths.
+
+```js
+import { serveMarkdown } from "reallysimpledocs/markdown";
+import routes from "./.astro/reallysimpledocs/markdown-routes.json";
+
+export default {
+  fetch(request, env) {
+    return serveMarkdown(request, routes, (asset) => env.ASSETS.fetch(asset));
+  },
+};
+```
+
+The handler honors explicit Markdown preferences for GET and HEAD, adds `Vary: Accept` on both representations, and falls back to the original asset if the export is missing. It passes other requests through. Use a cache that respects `Vary` or includes the representation in its cache key.
+
+For custom exports, import `markdownPath` and `withFrontmatter` from `reallysimpledocs/markdown`. For example, `markdownPath("/docs", "guide/index")` returns `/docs/guide/index.md`. Use `withFrontmatter(content, { title, url })` to prepend public string fields to a Markdown body. Omitted and null fields are skipped.
+
 ## Use HTML carefully
 
 Markdown supports inline HTML, including Basecoat markup:

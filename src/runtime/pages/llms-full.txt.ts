@@ -4,7 +4,7 @@ import { getSite } from "../lib/site.js";
 
 export function GET({ site }) {
   const siteData = getSite(config);
-  const siteUrl = site?.toString().replace(/\/$/, "") || siteData.url || "";
+  const siteUrl = String(site || siteData.url || "").replace(/\/$/, "");
   const lines = [];
 
   getLlmDocs(config).forEach((doc) => {

@@ -1,8 +1,11 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "reallysimpledocs",
+  "main": "./site/worker.js",
   "compatibility_date": "2026-06-24",
   "assets": {
-    "directory": "./dist"
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/*", "!/_astro/*", "!/assets/*", "!/media/*"]
   }
 }

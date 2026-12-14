@@ -13,6 +13,7 @@ export default defineConfig({
   trailingSlash: "ignore",
   integrations: [
     reallySimpleDocs({
+      markdownFrontmatter: true,
       docsDir: "./docs",
       bodyAttrs: {
         "hx-boost": "true",

@@ -2,3 +2,7 @@ User-agent: *
 Allow: /
 
 Sitemap: https://reallysimpledocs.com/sitemap-index.xml
+
+# Markdown directory: https://reallysimpledocs.com/llms.txt
+# Full documentation: https://reallysimpledocs.com/llms-full.txt
+# Use Accept: text/markdown or follow the Markdown alternate on each page.

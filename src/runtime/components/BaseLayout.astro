@@ -4,11 +4,11 @@ import Head from "virtual:reallysimpledocs/components/Head";
 import DefaultHead from "./DefaultHead.astro";
 import { getSite } from "../lib/site.js";
 
-const { title, description, pagePath = "/", slug, ogType = "website", structuredData = [] } = Astro.props;
+const { title, description, pagePath = "/", slug, markdownPath, ogType = "website", structuredData = [] } = Astro.props;
 const site = getSite(config);
 const metaDescription = description || site.description || "";
 const metaTitle = pagePath === "/" ? `${site.title} | ${metaDescription}` : `${title || metaDescription} | ${site.title}`;
-const siteUrl = Astro.site?.toString().replace(/\/$/, "") || site.url || "";
+const siteUrl = String(Astro.site || site.url || "").replace(/\/$/, "");
 const absoluteUrl = `${siteUrl}${pagePath}`;
 const assetsBase = config.assetsBase || "/assets";
 const favicon = site.favicon || "";
@@ -43,6 +43,8 @@ const jsonLd = structuredData.length
     {favicon && <link rel="icon" type="image/svg+xml" href={assetPath(favicon)} />}
     {appleTouchIcon && <link rel="apple-touch-icon" sizes="180x180" href={assetPath(appleTouchIcon)} />}
     <link rel="canonical" href={absoluteUrl} />
+    {markdownPath && <link rel="alternate" type="text/markdown" href={`${siteUrl}${markdownPath}`} />}
+    <link rel="describedby" type="text/plain" href={`${siteUrl}/llms.txt`} />
     <meta property="og:type" content={ogType} />
     <meta property="og:url" content={absoluteUrl} />
     <meta property="og:title" content={metaTitle} />
